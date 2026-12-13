@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The sum of the fifth powers of an increasing pair of nonnegative integers uniquely determines the pair.",
+      "id": "en-statement",
+      "lean_fragment": "{(a, b) : ℕ × ℕ | a < b}.InjOn fun (a, b) => a ^ 5 + b ^ 5",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $a,b,c,d\\in\\mathbb{Z}_{\\ge 0}$ with $a<b$ and $c<d$.",
+      "id": "en-domain",
+      "lean_fragment": "{(a, b) : ℕ × ℕ | a < b}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The conjecture asserts that $a^5+b^5=c^5+d^5$ implies $a=c$ and $b=d$.",
+      "id": "en-implication",
+      "lean_fragment": ".InjOn fun (a, b) => a ^ 5 + b ^ 5",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "一个递增非负整数对的两项五次幂之和唯一确定这个整数对。",
+      "id": "zh-statement",
+      "lean_fragment": "{(a, b) : ℕ × ℕ | a < b}.InjOn fun (a, b) => a ^ 5 + b ^ 5",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "令 $a,b,c,d\\in\\mathbb{Z}_{\\ge 0}$ 满足 $a<b$、$c<d$。",
+      "id": "zh-domain",
+      "lean_fragment": "{(a, b) : ℕ × ℕ | a < b}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "猜想断言，只要 $a^5+b^5=c^5+d^5$，就有 $a=c$ 且 $b=d$。",
+      "id": "zh-implication",
+      "lean_fragment": ".InjOn fun (a, b) => a ^ 5 + b ^ 5",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-715743f2323789e36117920eacca595b42306492",
+  "reading": {
+    "en": {
+      "contribution": "A proof would establish that the fifth power works for every strictly increasing pair of nonnegative integers and supply a witness for the polynomial existence question. A disproof would exhibit two different such pairs with the same sum of fifth powers and rule out that candidate.",
+      "credit": "Paul Erdős and Ronald L. Graham proposed the candidate in their 1980 book. T. D. Browning and D. R. Heath-Brown bounded the number of nontrivial positive solutions with bounded inputs. Jeffrey M. Braun described a finite auxiliary search.",
+      "motivation": "Erdős and Graham asked whether an integer polynomial can give a different sum of values for every strictly increasing pair of nonnegative inputs. They singled out the fifth power as a candidate.",
+      "statement": "The sum of the fifth powers of an increasing pair of nonnegative integers uniquely determines the pair.",
+      "title": "Erdős and Graham’s Conjecture on Distinct Sums of Two Fifth Powers"
+    },
+    "zh": {
+      "contribution": "证明将确立五次幂在所有严格递增的非负整数对上的和互异，并为多项式存在性问题提供一个见证。否证可给出两个不同的合法整数对，使两对的五次幂和相等，从而排除这一候选。",
+      "credit": "保罗·埃尔德什和罗纳德·格雷厄姆在一九八零年出版的书中提出这一候选。布朗宁和希思-布朗给出了限定输入范围内的非平凡正整数解计数上界。杰弗里·布劳恩描述了辅助的有限搜索。",
+      "motivation": "埃尔德什和格雷厄姆问，能否找到一个整系数多项式，使不同的递增非负整数对得到不同的取值之和。他们明确提出五次幂作为候选。",
+      "statement": "一个递增非负整数对的两项五次幂之和唯一确定这个整数对。",
+      "title": "埃尔德什与格雷厄姆的两项五次幂和互异猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261213-205245-CBA9-DistinctPairSumsOfFifthPowers",
+  "review_scope": {
+    "boundary_cases": "排除每对内部的相等坐标和倒序排列。两对允许共有坐标，对同一对的比较给出平凡等式。反例可以含零，且输入没有上界。",
+    "correspondence": {
+      "conclusion": "两对五次幂和相等即推出 a 等于 c 且 b 等于 d。两项坐标相等等价于 Lean 的乘积相等。",
+      "correspondence": "将四个非负整数配成 Lean 的两个自然数对，集合成员条件就是两项严格不等式。展开 InjOn 得出双语假设中的蕴涵，逐项反推可构造 InjOn。",
+      "definitions": "定义域为严格递增的非负整数对。函数将每一对映到两个坐标的五次幂之和，单射对应不同的合法输入对得到不同的和。",
+      "hypotheses": "任取非负整数 a、b、c、d，要求 a 小于 b 且 c 小于 d。由等和推出同对时，等和作为蕴涵前提。",
+      "reviewer": "site-review-Iqd_FlsSLVHcA6AyWTj3JXxpYB6tyFL2jd0OQzdxFuo",
+      "scope": "固定指数五，覆盖从零开始且无界的输入。证明回答原书五次幂候选并见证主问。否证给出异对同和，排除五次幂，其他整系数多项式仍是主问的候选。",
+      "source_statement": "埃尔德什和格雷厄姆的 1980 年著作第 5 节印本第 53 页末段提出多项式存在性问题，随后明确举出五次幂并说未能证明。冻结正文承接同段中五次幂的猜想。"
+    },
+    "dependencies": "只需冻结文件导入的 Mathlib 提供自然数运算、乘积、集合及 InjOn。固定上游用 sorry 陈述猜想的表达式，提供题义证据。引用的文献提供出处和研究进展。",
+    "domains": "两对均取自自然数乘积中的严格递增子集，允许较小坐标为零。以自然数求和与把这些和嵌入整数比较等价。题库的正式题干明确从非负整数开始。",
+    "nonvacuity": "每个自然数与它的后继都给出合法对。零与一所成的对与自身有相同的和，零与二所成的另一合法对显示定义域含有不同输入。",
+    "preparer": "site-publication-715743f2323789e36117920eacca595b42306492",
+    "reviewer": "site-review-Iqd_FlsSLVHcA6AyWTj3JXxpYB6tyFL2jd0OQzdxFuo",
+    "source_sha256": "09d53e61e8ac1e65d68834e0d52853ca0ae112e2c550bb092ced859540ef9b7c",
+    "target_digest": "b7ca0c8936df79a26cdf220c798189488f0a7b76212ec87b93fcaf8d9313347c"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős",
+      "Ronald L. Graham"
+    ],
+    "locator": "Section 5, printed page 53, last paragraph before Section 6, the fifth-power candidate and the ensuing sentence.",
+    "path": "README.md",
+    "prior_credit": "Erdős and Graham proposed the fifth power as a candidate. Browning and Heath-Brown bounded the number of nontrivial positive solutions. Braun described a finite auxiliary search.",
+    "revision": "715743f2323789e36117920eacca595b42306492",
+    "sha256": "09d53e61e8ac1e65d68834e0d52853ca0ae112e2c550bb092ced859540ef9b7c"
+  },
+  "source_digest": "09d53e61e8ac1e65d68834e0d52853ca0ae112e2c550bb092ced859540ef9b7c",
+  "sources": {
+    "README.md": {
+      "sha256": "09d53e61e8ac1e65d68834e0d52853ca0ae112e2c550bb092ced859540ef9b7c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\n{(a, b) : ℕ × ℕ | a < b}.InjOn fun (a, b) => a ^ 5 + b ^ 5\n)\n",
+    "state": "preparing",
+    "target_digest": "b7ca0c8936df79a26cdf220c798189488f0a7b76212ec87b93fcaf8d9313347c"
+  },
+  "target_id": "proposition"
+}
