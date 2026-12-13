@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "允许较小坐标为零。严格递增使每个无序的不同输入组合只有一个排列进入定义域。",
+      "clause": "en-statement",
+      "conclusion": "相同输出必须来自相同有序对。反过来，题面的唯一确定性质应用于任意两个同和的合法输入，就给出单射。",
+      "definitions": "输入是两个自然数组成的有序对，输出是两个坐标的五次幂之和，正好把题面中的和写成一个函数。",
+      "dependencies": "目标从 Mathlib 使用集合上的单射概念及自然数上的加法、幂和严格序。固定上游声明逐字给出该表达式。",
+      "hypotheses": "两对输入各自属于严格递增对的集合。比较任意两对时，只有输出相等才触发唯一性结论。",
+      "nonvacuity": "零与一组成的对和零与二组成的对都在定义域内，且函数分别给出一和三十二，定义域至少有两点。",
+      "quantifiers": "InjOn 对定义域中的任意两对输入作全称量化。固定指数五，题面无需再量化多项式或指数。",
+      "scope_and_credit": "原书第 53 页明确点名并留下五次幂候选待证。本条题名和题面把这个候选单独登记为两位原作者的猜想。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "首坐标可以为零，次坐标至少为一。重复坐标和降序排列不属于集合，两个合法输入对可以共享坐标。",
+      "clause": "en-domain",
+      "conclusion": "集合限定唯一性结论所覆盖的输入。任取两对都满足此成员条件时，坐标相等与有序对相等互相推出。",
+      "definitions": "自然数与非负整数一一对应。Lean 的乘积类型给每对提供两个自然数坐标，集合谓词给出坐标的严格顺序。",
+      "dependencies": "域由自然数、乘积和严格序直接给出。Erdős Problems 第 324 题的正式题干和固定 Lean 声明都明确含零。",
+      "hypotheses": "第一对满足其首坐标小于次坐标，第二对满足相同形式的条件。两对之间只在单射蕴涵中比较输出。",
+      "nonvacuity": "任意自然数与它的后继都给出合法对，所以域非空且无上界，不能通过枚举有限个输入对覆盖。",
+      "quantifiers": "数学叙述涉及任意四个非负整数。InjOn 两次使用这一集合的成员条件，分别约束第一对和第二对。",
+      "scope_and_credit": "第 53 页提供严格顺序，题库正式题干补明非负域。题库评注用从一开始的 Sidon 集作说明，正式题干确定此处输入域。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "交换同一对的坐标只产生相同和的另一种书写，降序表示不进定义域。共享坐标时可消去同一幂项并利用严格单调性。",
+      "clause": "en-implication",
+      "conclusion": "Lean 得出两对相等，分别对首、次投影就得到两个坐标等式。给出两个坐标等式也可构造有序对相等。",
+      "definitions": "匿名函数对有序对解构，分别取首、次坐标的五次幂，再在自然数中相加。将结果视为整数保持并反映相等。",
+      "dependencies": "等式和有序对相等都由 Mathlib 的标准定义解释。把自然数结果嵌入整数不需要用到任何数论猜想。",
+      "hypotheses": "两个输入先满足定义域中的严格递增条件。只有两侧自然数之和相等时，单射的蕴涵才要求两对相等。",
+      "nonvacuity": "合法的零与一可以与自身比较，此时相等前提成立。若两对不同且能给出相等的和，那一例即足以否证。",
+      "quantifiers": "任取定义域中的两个输入对并检验该蕴涵。固定五次幂的全称唯一性由 InjOn 的两对输入量词表达。",
+      "scope_and_credit": "Browning 与 Heath-Brown 的正整数解计数上界和 Braun 的有界搜索均属相关进展。此处要求处理所有合法输入。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "首坐标为零的对和任意大的合法对都在范围内。无序的不同坐标可按大小唯一排成严格递增对。",
+      "clause": "zh-statement",
+      "conclusion": "同和时相同的是输入对的两个坐标。证明闭合命题覆盖每次合法比较，否证可用一组同和的不同输入对。",
+      "definitions": "两个非负整数对应 Lean 自然数乘积的坐标。对每个坐标取五次幂后相加给出中文题面所指的量。",
+      "dependencies": "中文表述逐项落在同一冻结 Mathlib 表达式上，使用自然数加法和五次幂以及集合上的单射。",
+      "hypotheses": "中文假设把“递增”展开为两个严格小于条件。两个域内输入产生同一个和时，才需要应用唯一性。",
+      "nonvacuity": "一与二组成的对输出三十三，零与一组成的对输出一。两对都合法，且同一对与自身比较满足等和前提。",
+      "quantifiers": "“唯一确定”对域内任取的两个输入对同时适用，等价于对任意四个满足两组严格次序的非负整数提出蕴涵。",
+      "scope_and_credit": "中文题名沿用埃尔德什、格雷厄姆的归功，并表明题号对应原书点名的五次幂候选。主问允许任意整系数多项式。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "同一对内部排除相等坐标，所以零只能位于第一坐标。两对可相等或共享某个坐标，仍接受全称量化。",
+      "clause": "zh-domain",
+      "conclusion": "两组顺序界定了唯一性结论的输入范围。每一组符合顺序的四元数据都可组装成 Lean 中的两个合法输入。",
+      "definitions": "Lean 中自然数含零。集合写出的是两个自然数的有序对，成员条件比较同一对的首坐标和次坐标。",
+      "dependencies": "冻结正文与管理记录使用相同的非负整数符号和严格小于号。该范围有固定上游声明和题库题干的直接证据。",
+      "hypotheses": "“满足”之后的两项严格不等式分别限制第一对和第二对，没有要求两个输入对彼此分离。",
+      "nonvacuity": "零与一组成的对和一与二组成的对均合法。依次增加两个坐标还可得到任意大的合法输入。",
+      "quantifiers": "对所有四个非负整数考虑两组严格顺序。Lean 以两个任取的域内有序对表达相同的全称量词。",
+      "scope_and_credit": "严格顺序来自原书相同段落中的两两和条件。将自然数域写清楚保留了题库规定的零值边界。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "零项仍被直接代入。两侧都含零时剩余的五次幂相等迫使另一坐标相同，恰一侧含零的情形仍在冻结域内。",
+      "clause": "zh-implication",
+      "conclusion": "有序对相等当且仅当首坐标等且次坐标等。若至少一处坐标不同但和相同，即可由该蕴涵推出矛盾。",
+      "definitions": "中文公式中左右两边各有两项，指数统一为五。Lean 同样对两个自然数坐标取五次幂后求和。",
+      "dependencies": "等和判定和乘积相等完全由自然数运算与标准构造表达。引文中的上界、搜索和条件蕴含未作为 Lean 前提。",
+      "hypotheses": "两对都必须严格递增且非负，再以同一个和作为蕴涵的前提。没有加入正性、互素性或搜索范围条件。",
+      "nonvacuity": "将任何合法对与自身比较，都得到一个等和且坐标相等的实例。若有异对等和实例，则可提交同一命题的否定。",
+      "quantifiers": "两个合法对的量词在等和之前。对域内每一次比较，Lean 要求只要输出等式成立就得到有序对相等。",
+      "scope_and_credit": "对主问而言，五次幂若成立可作为见证，反例只否证这一候选。原书同段明确提出了更宽的多项式存在性问题。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "15057254434d570d4b669cd4cc179d9d5f7800baf8eebb92a7d5391c32c460fb",
+  "repository": "lean4human/L4H-20261213-205245-CBA9-DistinctPairSumsOfFifthPowers",
+  "reviewer_operation": "site-review-Iqd_FlsSLVHcA6AyWTj3JXxpYB6tyFL2jd0OQzdxFuo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "原书 Old and new problems and results in combinatorial number theory（1980），第 5 节印本第 53 页（PDF 第 49 页）末段先问“Find a polynomial f(x) such that all the sums f(a) + f(b), a < b, are distinct.” 接着写“for example, f(x) = x⁵ must certainly work”，并明确表示未能证明这个或任何多项式有效。Erdős Problems 第 324 题的正式题干明确整系数、非负整数和严格次序，题后评注单独重述五次幂候选。固定 Formal Conjectures 提交 9bc65daced6ad17f08f3fada894af359ce75c38b 的第 32 至 39 行保留多项式存在量词，第 41 至 47 行独立陈述五次幂，后者的命题体逐字等于本题冻结目标体。展开集合单射得到对任意两对合法输入的等和蕴涵，乘积相等与两项坐标等式互推，因此完整覆盖五次幂猜想的两个真假方向。五次幂成立就给出整系数见证，否定只排除这一个候选。否定一般存在性问需对每个整系数多项式给出碰撞。在固定候选上没有有限截断、系数参数、额外正性或计数结论。https://mathweb.ucsd.edu/~ronspubs/80_11_number_theory.pdf#page=49 https://www.erdosproblems.com/324 https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjectures/ErdosProblems/324.lean#L37",
+  "source_digest": "09d53e61e8ac1e65d68834e0d52853ca0ae112e2c550bb092ced859540ef9b7c",
+  "target_id": "proposition"
+}
